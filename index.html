@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>超初心者向けバイブコーディングセミナー</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ヘッダー */
+        .header {
+            background: #ff4757;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* メインカード */
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title-section h2 {
+            font-size: 2rem;
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        /* セクション */
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+
+        .highlight strong {
+            font-size: 1.5rem;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* 作品紹介 */
+        .works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .work-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .work-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .work-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .work-item a:hover {
+            text-decoration: underline;
+        }
+
+        .work-item p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* 吹き出し風 */
+        .speech {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 15px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .speech::before {
+            content: '"';
+            font-size: 3rem;
+            color: #ffc107;
+            position: absolute;
+            top: -10px;
+            left: 15px;
+        }
+
+        .speech p {
+            margin-left: 30px;
+        }
+
+        /* 開催情報 */
+        .event-info {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .event-info h3 {
+            color: white;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list .label {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* CTAボタン */
+        .cta-button {
+            display: block;
+            background: #ff4757;
+            color: white;
+            text-decoration: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 30px auto;
+            max-width: 400px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4);
+        }
+
+        /* 予測セクション */
+        .prediction {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .prediction p {
+            margin: 10px 0;
+        }
+
+        /* フッター */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 600px) {
+            .main-card {
+                padding: 20px;
+            }
+
+            .title-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* 装飾 */
+        .emoji {
+            font-size: 1.5rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .text-large {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <div class="header">
+            <h1>🚨 速報！！！ 🚨</h1>
+        </div>
+
+        <!-- メインカード -->
+        <div class="main-card">
+            <div class="title-section">
+                <h2>🎓 超初心者向け<br>バイブコーディングセミナー</h2>
+                <p class="subtitle">
+                    <strong>バイブコーディング</strong>とは、AIを自分のパソコンに取り込んで<br>
+                    プログラムを作ってもらう技術のことです。
+                </p>
+            </div>
+
+            <!-- できること -->
+            <div class="section">
+                <h3>✨ バイブコーディングでできること</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 8px 0;">✅ HP・LPの作成</li>
+                    <li style="padding: 8px 0;">✅ ちょっとしたアプリ開発</li>
+                    <li style="padding: 8px 0;">✅ ゲーム制作</li>
+                    <li style="padding: 8px 0;">✅ やろうと思えば<strong>なんだって作れる！</strong></li>
+                </ul>
+            </div>
+
+            <!-- 共感パート -->
+            <div class="speech">
+                <p class="text-large">プログラムって・・・ちょっと難しい・・・・</p>
+            </div>
+
+            <div class="highlight">
+                わかります！！！<br>
+                <strong>大丈夫！！</strong>
+            </div>
+
+            <div class="section">
+                <p class="text-center text-large">
+                    僕も一切、専門的なことは知りません！！<br><br>
+                    <span class="bold">HTML？何それ美味しいの？</span><br>
+                    このレベルです！！！<br><br>
+                    コードなんてもんは一切書けない。
+                </p>
+            </div>
+
+            <!-- 作品紹介 -->
+            <div class="section">
+                <h3>🎨 そんな僕でもこんなものが作れました！</h3>
+                <div class="works">
+                    <div class="work-item">
+                        <span class="emoji">🎸</span>
+                        <a href="https://mamiyoband.com/" target="_blank">mamiyoband.com</a>
+                        <p>バンドのホームページ</p>
+                    </div>
+                    <div class="work-item">
+                        <span class="emoji">🎮</span>
+                        <a href="https://murakamiyoshiyuki.github.io/wakyeeeens/" target="_blank">wakyeeeens</a>
+                        <p>ゲーム</p>
+                    </div>
+                </div>
+                <p class="text-center mt-20" style="color: #666;">
+                    ※どちらも製作時間3～4時間<br>
+                    ※それもほぼ、どんなサイトにするかとか使いたい写真とか情報を集めてる時間。
+                </p>
+            </div>
+
+            <!-- 未来予測 -->
+            <div class="prediction">
+                <h3>🔮 僕の予想</h3>
+                <p class="bold text-large">
+                    数年後にはエクセルやワードレベルの<br>必須スキルになる可能性があると思ってます。
+                </p>
+                <p class="mt-20">
+                    間違いなくバイブコーディングを使える人は<br>
+                    <strong>会社に1人は存在する。</strong><br>
+                    そんな時代が来るでしょう！
+                </p>
+            </div>
+
+            <!-- 開催情報 -->
+            <div class="event-info">
+                <h3>📅 開催情報</h3>
+                <ul class="info-list">
+                    <li>
+                        <span class="label">日時</span>
+                        <span>12/3（火）20:30〜</span>
+                    </li>
+                    <li>
+                        <span class="label">内容</span>
+                        <span>超初心者向けバイブコーディングセミナー改</span>
+                    </li>
+                    <li>
+                        <span class="label">形式</span>
+                        <span>ZOOMにてオンライン開催</span>
+                    </li>
+                </ul>
+                <div class="price">💰 5,000円</div>
+            </div>
+
+            <!-- CTAボタン -->
+            <a href="https://kojipro.base.shop/items/112576676" target="_blank" class="cta-button">
+                🎉 今すぐ申し込む！
+            </a>
+
+            <p class="text-center" style="color: #666; margin-top: 20px;">
+                ふるってご参加ください！！！
+            </p>
+        </div>
+
+        <!-- フッター -->
+        <div class="footer">
+            <p>素人がプログラムを書けるようになった時代！<br>
+            それが<strong>バイブコーディング！！！</strong></p>
+        </div>
+    </div>
+</body>
+</html>
